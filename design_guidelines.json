@@ -1,0 +1,113 @@
+{
+  "theme": "Light & Dark Mode",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "rationale": "Enterprise SaaS/CRM context demands authority, clarity, and function-first design. We are using a high-contrast Swiss style with Blue (primary) and Red (alert/recording) accents against clean stark backgrounds. This maximizes legibility for high data density.",
+  "typography": {
+    "fonts": {
+      "heading": "Chivo",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight leading-none font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight leading-none font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight leading-snug font-semibold",
+      "h4": "text-lg sm:text-xl tracking-tight leading-snug font-medium",
+      "body": "text-sm sm:text-base leading-relaxed text-foreground/80",
+      "small": "text-xs tracking-wide uppercase font-medium text-muted-foreground",
+      "label": "text-[10px] sm:text-xs tracking-[0.2em] uppercase font-semibold text-muted-foreground"
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "primary": "#0055FF",
+      "primary_hover": "#0040CC",
+      "accent_red": "#FF3366",
+      "accent_red_hover": "#E62E5C",
+      "text": "#111827",
+      "muted": "#6B7280",
+      "border": "#E5E7EB",
+      "ring": "#0055FF33"
+    },
+    "dark": {
+      "background": "#09090B",
+      "surface": "#121214",
+      "primary": "#3377FF",
+      "primary_hover": "#6699FF",
+      "accent_red": "#FF4D79",
+      "accent_red_hover": "#FF809F",
+      "text": "#F9FAFB",
+      "muted": "#A1A1AA",
+      "border": "#27272A",
+      "ring": "#3377FF33"
+    }
+  },
+  "layout_and_spacing": {
+    "generous_spacing": "Use p-6 or p-8 for cards and containers. Avoid cramming data. Utilize negative space.",
+    "grid_system": "Bento 'Control Room' protocol. grid-cols-1 md:grid-cols-4 lg:grid-cols-12. gap-6.",
+    "radius": "rounded-sm or rounded-md (max 6px). Keep edges sharp for Swiss technical aesthetic.",
+    "borders": "1px solid border-border on cards. No heavy shadows. Use flat, structural grids."
+  },
+  "components": {
+    "cards": "Flat background, 1px border. On hover: slight border darkening, no vertical lift for data tables.",
+    "buttons": "Primary: bg-primary text-primary-foreground hover:bg-primary/90. Recording/Action: bg-accent_red text-white hover:bg-accent_red/90. Rounded-sm. Font-medium.",
+    "inputs": "Shadcn UI defaults but forced to rounded-sm, bg-surface, border-border. Focus state: ring-2 ring-primary/20 border-primary.",
+    "navigation": "Sidebar for desktop with solid background. Glassmorphism top sticky header only if scrolling content goes under. 'backdrop-blur-xl bg-background/80 border-b border-border'.",
+    "timeline": "Activity log should use a vertical timeline layout (border-l-2 border-border ml-3) with distinct icons for calls, emails, notes.",
+    "audio_player": "Custom styled audio player for recordings. Minimalist horizontal bar with play/pause, waveform representation, and transcript sync."
+  },
+  "motion_and_interaction": {
+    "hover_states": "All interactive elements must change background or border color on hover. Text color must remain accessible.",
+    "active_recording": "Use 'animate-pulse' on a red dot or border when AI voice agent is actively calling/recording.",
+    "transitions": "transition-colors duration-200 ease-in-out for buttons/links. Avoid transform on layout shifts."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use crisp, consistent stroke weights (2px). Keep simple.",
+    "installation": "lucide-react is pre-installed in shadcn"
+  },
+  "accessibility": {
+    "contrast": "Ensure text contrast meets APCA/WCAG standards. Do not use grey text on grey backgrounds.",
+    "data_testid": "ALL interactive elements must have data-testid attributes (e.g., data-testid='sidebar-nav-dashboard', data-testid='lead-call-button')."
+  },
+  "media_urls": {
+    "hero_voice_agent": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/81a91832-41bb-4efb-a152-28c9af0d7cfa/images/96dfd7b3903140b25944b49b30dd482b8b52b55293600500dc871c94ef326e50.png",
+      "description": "Minimalist abstract 3D render of a glowing blue and red sound wave or voice orb floating. Use in onboarding/auth screens or AI configuration dashboard.",
+      "category": "hero_background"
+    },
+    "abstract_tech_background": {
+      "url": "https://images.unsplash.com/photo-1764263996452-d8498c9b0ce8",
+      "description": "Abstract blue and purple textured background. Use for auth screen backdrop or subtle card backgrounds.",
+      "category": "background"
+    },
+    "lead_avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a",
+        "description": "Male avatar",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1769636929388-99eff95d3bf1",
+        "description": "Female avatar",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1576558656222-ba66febe3dec",
+        "description": "Male avatar",
+        "category": "avatar"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build a responsive web-based CRM Dashboard targeting desktop-first but mobile-capable.",
+    "Ensure both Light and Dark mode toggling is functional using Tailwind 'dark:' classes.",
+    "Use Shadcn UI extensively (Buttons, Inputs, Tables, Drawers/Dialogs) but override 'rounded' classes to 'rounded-sm' to maintain the Swiss structural aesthetic.",
+    "For the Lead Profile, build a comprehensive detail view (drawer or separate page) that includes HubSpot fields and a robust Timeline component for activities.",
+    "For the AI Voice Agent, include a visually distinct 'Call Lead' button (maybe using the accent red) and an embedded audio player for playback in the timeline.",
+    "Add 'data-testid' to EVERY button, input, form, and actionable row.",
+    "DO NOT use placeholder image services like via.placeholder.com. Use the provided media_urls."
+  ]
+}
